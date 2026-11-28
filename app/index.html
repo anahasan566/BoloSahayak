@@ -1,1 +1,62 @@
 <!-- BoloSahayak app folder -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BoloSahayak - Voice-First Civic Assistant</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header>
+    <h1>बो | BoloSahayak</h1>
+    <p>VOICE-FIRST CIVIC ASSISTANT</p>
+    <p>Government services, explained simply.</p>
+  </header>
+
+  <main>
+    <h2>Namaste!</h2>
+    <p>Ask a question in Hindi, English or Hinglish.</p>
+
+    <label for="languageSelect">Choose your language</label>
+    <select id="languageSelect">
+      <option value="hi-IN">हिन्दी (Hindi)</option>
+      <option value="en-IN">English</option>
+    </select>
+
+    <h3>Ask your question</h3>
+    <button id="voiceButton">🎙️ Tap to speak</button>
+
+    <p>Try: "Mujhe scholarship ke liye apply karna hai."</p>
+
+    <label for="transcript">You said</label>
+    <textarea id="transcript" rows="4"
+      placeholder="Type or speak your question here..."></textarea>
+
+    <button id="getGuidanceButton">Get guidance</button>
+
+    <section id="guidance" aria-live="polite">
+      <h3>Your guidance</h3>
+      <h4>Simple steps</h4>
+      <p>Your answer will appear here.</p>
+    </section>
+
+    <button id="readAloudButton">🔊 Read aloud</button>
+    <button id="resetButton">↻ Start again</button>
+
+    <p>
+      <strong>Important:</strong> This is a demonstration prototype
+      with sample guidance, not an official government service.
+      Confirm details on official government portals.
+      Never share OTPs, passwords or bank PINs.
+    </p>
+  </main>
+
+  <footer>
+    Made for more accessible digital services in India · BoloSahayak
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
