@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123b72">
+  <title>BoloSahayak | Your voice, your services</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="top">
+      <div class="brand-mark" aria-hidden="true">बो</div>
+      <div><p class="eyebrow">VOICE-FIRST CIVIC ASSISTANT</p><h1>BoloSahayak</h1></div>
+      <span class="status"><i></i> Demo</span>
+    </header>
+
+    <section class="intro">
+      <p class="eyebrow">NAMASTE!</p>
+      <h2>Government services, explained simply.</h2>
+      <p>Ask a question in Hindi, English or Hinglish. Speak naturally — we'll guide you one step at a time.</p>
+    </section>
+
+    <section class="controls card" aria-label="Voice controls">
+      <label for="language">Choose your language</label>
+      <select id="language">
+        <option value="hi-IN">हिन्दी (Hindi)</option>
+        <option value="en-IN">English (India)</option>
+      </select>
+      <button id="mic" class="mic" type="button" aria-label="Start speaking">
+        <span class="mic-icon">🎙️</span><span id="micText">Tap to speak</span>
+      </button>
+      <p id="voiceStatus" class="hint" aria-live="polite">Try: “Mujhe scholarship ke liye apply karna hai.”</p>
+      <div class="transcript-wrap">
+        <label for="question">You said</label>
+        <textarea id="question" rows="3" placeholder="Your recognized words will appear here. You can also type a question..."></textarea>
+        <button id="ask" class="primary" type="button">Get guidance</button>
+      </div>
+    </section>
+
+    <section class="card answer-card" aria-live="polite">
+      <div class="answer-head"><h3>Your guidance</h3><span class="tag">Simple steps</span></div>
+      <p id="answer">Your answer will appear here. Try asking about scholarships, pensions, ration cards or government documents.</p>
+      <div class="answer-actions">
+        <button id="speak" class="secondary" type="button" disabled>🔊 Read aloud</button>
+        <button id="clear" class="secondary" type="button">↻ Start again</button>
+      </div>
+    </section>
+
+    <section class="notice">
+      <strong>Important:</strong> This is a demonstration prototype with sample guidance, not an official government service. Always confirm eligibility, dates and application steps on the relevant official government portal. Never share OTPs, passwords or bank PINs.
+    </section>
+    <footer>Made for more accessible digital services in India · BoloSahayak</footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
