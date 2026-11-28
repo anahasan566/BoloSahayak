@@ -1,0 +1,53 @@
+const schemes = [
+  {
+    name: "PM-KISAN",
+    description: "Income support scheme for eligible farmer families.",
+    keywords: ["farmer", "kisan", "agriculture", "पीएम किसान"]
+  },
+  {
+    name: "Ayushman Bharat",
+    description: "Health coverage scheme for eligible families.",
+    keywords: ["health", "hospital", "medical", "आयुष्मान"]
+  },
+  {
+    name: "Ujjwala Yojana",
+    description: "LPG connection support for eligible women.",
+    keywords: ["gas", "cylinder", "ujjwala", "उज्ज्वला"]
+  }
+];
+
+const searchInput = document.getElementById("searchInput");
+const searchButton = document.getElementById("searchButton");
+const results = document.getElementById("results");
+
+function searchSchemes() {
+  const query = searchInput.value.trim().toLowerCase();
+
+  if (!query) {
+    results.textContent = "Please enter a scheme or keyword.";
+    return;
+  }
+
+  const matches = schemes.filter(scheme =>
+    scheme.name.toLowerCase().includes(query) ||
+    scheme.description.toLowerCase().includes(query) ||
+    scheme.keywords.some(word => word.includes(query))
+  );
+
+  results.innerHTML = matches.length
+    ? matches.map(scheme =>
+        `<article class="result-card">
+          <h3>${scheme.name}</h3>
+          <p>${scheme.description}</p>
+          <small>Check official government sources for eligibility and application details.</small>
+        </article>`
+      ).join("")
+    : "<p>No sample result found. Try farmer, health, or gas.</p>";
+}
+
+if (searchButton && searchInput && results) {
+  searchButton.addEventListener("click", searchSchemes);
+  searchInput.addEventListener("keydown", event => {
+    if (event.key === "Enter") searchSchemes();
+  });
+}
