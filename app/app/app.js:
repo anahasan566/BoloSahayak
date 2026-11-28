@@ -1,53 +1,145 @@
-const schemes = [
+
+const transcript = document.getElementById("transcript");
+const guidance = document.getElementById("guidance");
+const languageSelect = document.getElementById("languageSelect");
+
+const voiceButton = document.getElementById("voiceButton");
+const getGuidanceButton = document.getElementById("getGuidanceButton");
+const readAloudButton = document.getElementById("readAloudButton");
+const resetButton = document.getElementById("resetButton");
+
+const guidanceData = [
   {
-    name: "PM-KISAN",
-    description: "Income support scheme for eligible farmer families.",
-    keywords: ["farmer", "kisan", "agriculture", "पीएम किसान"]
+    keywords: ["scholarship", "student", "छात्रवृत्ति", "स्कॉलरशिप"],
+    title: "Scholarship guidance",
+    steps: [
+      "Identify the scholarship that matches your course and eligibility.",
+      "Check the application dates and eligibility on the official portal.",
+      "Keep your academic documents and required certificates ready.",
+      "Complete the application on the official portal.",
+      "Save your application number for future reference."
+    ]
   },
   {
-    name: "Ayushman Bharat",
-    description: "Health coverage scheme for eligible families.",
-    keywords: ["health", "hospital", "medical", "आयुष्मान"]
+    keywords: ["pension", "वृद्धावस्था", "पेंशन"],
+    title: "Pension guidance",
+    steps: [
+      "Identify the pension scheme you may qualify for.",
+      "Check age and eligibility requirements on the official portal.",
+      "Check which documents are required.",
+      "Apply through the authorised government service."
+    ]
   },
   {
-    name: "Ujjwala Yojana",
-    description: "LPG connection support for eligible women.",
-    keywords: ["gas", "cylinder", "ujjwala", "उज्ज्वला"]
+    keywords: ["ration", "राशन"],
+    title: "Ration card guidance",
+    steps: [
+      "Check your state's ration card application process.",
+      "Review the eligibility requirements.",
+      "Keep the required identity and address documents ready.",
+      "Apply through the official state portal or authorised office."
+    ]
+  },
+  {
+    keywords: ["aadhaar", "आधार", "document", "certificate", "दस्तावेज"],
+    title: "Document guidance",
+    steps: [
+      "Identify the document or certificate you need.",
+      "Check the required documents and fees on the official portal.",
+      "Visit the authorised service centre or government portal.",
+      "Keep your acknowledgement number safely."
+    ]
   }
 ];
 
-const searchInput = document.getElementById("searchInput");
-const searchButton = document.getElementById("searchButton");
-const results = document.getElementById("results");
+function showGuidance() {
+  const question = transcript.value.trim().toLowerCase();
 
-function searchSchemes() {
-  const query = searchInput.value.trim().toLowerCase();
-
-  if (!query) {
-    results.textContent = "Please enter a scheme or keyword.";
+  if (!question) {
+    guidance.innerHTML = "<h3>Your guidance</h3><p>Please enter or speak a question first.</p>";
     return;
   }
 
-  const matches = schemes.filter(scheme =>
-    scheme.name.toLowerCase().includes(query) ||
-    scheme.description.toLowerCase().includes(query) ||
-    scheme.keywords.some(word => word.includes(query))
+  const match = guidanceData.find(item =>
+    item.keywords.some(keyword => question.includes(keyword))
   );
 
-  results.innerHTML = matches.length
-    ? matches.map(scheme =>
-        `<article class="result-card">
-          <h3>${scheme.name}</h3>
-          <p>${scheme.description}</p>
-          <small>Check official government sources for eligibility and application details.</small>
-        </article>`
-      ).join("")
-    : "<p>No sample result found. Try farmer, health, or gas.</p>";
+  guidance.innerHTML = "";
+
+  const heading = document.createElement("h3");
+  heading.textContent = "Your guidance";
+  guidance.appendChild(heading);
+
+  const title = document.createElement("h4");
+  title.textContent = match ? match.title : "General guidance";
+  guidance.appendChild(title);
+
+  const steps = match ? match.steps : [
+    "Describe the government service you need.",
+    "Check eligibility and required documents.",
+    "Visit the relevant official government portal.",
+    "Follow the instructions provided by the authorised service."
+  ];
+
+  const list = document.createElement("ol");
+
+  steps.forEach(step => {
+    const item = document.createElement("li");
+    item.textContent = step;
+    list.appendChild(item);
+  });
+
+  guidance.appendChild(list);
+
+  const note = document.createElement("p");
+  note.textContent = "This is sample guidance only. Confirm current rules and details through official government sources.";
+  guidance.appendChild(note);
 }
 
-if (searchButton && searchInput && results) {
-  searchButton.addEventListener("click", searchSchemes);
-  searchInput.addEventListener("keydown", event => {
-    if (event.key === "Enter") searchSchemes();
+getGuidanceButton.addEventListener("click", showGuidance);
+
+resetButton.addEventListener("click", () => {
+  transcript.value = "";
+  guidance.innerHTML = "<h3>Your guidance</h3><p>Your answer will appear here.</p>";
+  window.speechSynthesis.cancel();
+});
+
+readAloudButton.addEventListener("click", () => {
+  const text = guidance.innerText;
+
+  if (!text || text.includes("Your answer will appear here")) {
+    alert("Please get guidance first.");
+    return;
+  }
+
+  window.speechSynthesis.cancel();
+
+  const speech = new SpeechSynthesisUtterance(text);
+  speech.lang = languageSelect.value;
+  window.speechSynthesis.speak(speech);
+});
+
+const SpeechRecognition =
+  window.SpeechRecognition || window.webkitSpeechRecognition;
+
+if (SpeechRecognition) {
+  const recognition = new SpeechRecognition();
+  recognition.interimResults = false;
+
+  voiceButton.addEventListener("click", () => {
+    recognition.lang = languageSelect.value;
+    recognition.start();
+  });
+
+  recognition.onresult = event => {
+    transcript.value = event.results[0][0].transcript;
+  };
+
+  recognition.onerror = () => {
+    alert("Voice recognition was unavailable. Please type your question instead.");
+  };
+} else {
+  voiceButton.addEventListener("click", () => {
+    alert("Voice recognition is not supported in this browser. Please type your question.");
   });
 }
